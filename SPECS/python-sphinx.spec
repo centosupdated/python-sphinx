@@ -5,7 +5,7 @@
 
 Name:       python-sphinx
 Version:    1.7.6
-Release:    1%{?dist}
+Release:    2%{?dist}
 Epoch:      1
 Summary:    Python documentation generator
 
@@ -21,6 +21,12 @@ Source0:    https://files.pythonhosted.org/packages/source/S/%{upstream_name}/%{
 # since it requires an active internet connection
 # to fetch images, which is not possible in koji or mock.
 Patch0: xfail-test_latex_remote_images.patch
+
+# Building the documentation of other projects under FIPS mode
+# might fail in some cases due to the md5 algorithm being disabled.
+# Backport an upstream fix to resolve that:
+# https://github.com/sphinx-doc/sphinx/pull/7614
+Patch1: fix-build-under-fips.patch
 
 BuildArch:     noarch
 
@@ -426,6 +432,10 @@ PYTHON=python3 make test
 
 
 %changelog
+* Wed Oct 14 2020 Charalampos Stratakis <cstratak@redhat.com> - 1:1.7.6-2
+- Fix documentation build under FIPS mode
+Resolves: rhbz#1749346
+
 * Thu Jul 19 2018 Charalampos Stratakis <cstratak@redhat.com> - 1:1.7.6-1
 - Update to 1.7.6
 
