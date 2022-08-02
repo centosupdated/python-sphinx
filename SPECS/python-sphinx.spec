@@ -5,7 +5,7 @@
 
 Name:       python-sphinx
 Version:    1.7.6
-Release:    2%{?dist}
+Release:    3%{?dist}
 Epoch:      1
 Summary:    Python documentation generator
 
@@ -432,6 +432,11 @@ PYTHON=python3 make test
 
 
 %changelog
+* Tue Jul 26 2022 Tomas Orsava <torsava@redhat.com> - 1.7.6-3
+- Rebuild to include the python-sphinx-latex package in the CodeReady Linux
+  Builder (CRB) repository
+Resolves: rhbz#2081785
+
 * Wed Oct 14 2020 Charalampos Stratakis <cstratak@redhat.com> - 1:1.7.6-2
 - Fix documentation build under FIPS mode
 Resolves: rhbz#1749346
